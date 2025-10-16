@@ -1,0 +1,221 @@
+{
+  "version": "1.0.0",
+  "pricing": {
+    "regions": {
+      "BRL": {
+        "currency": "BRL",
+        "symbol": "R$",
+        "monthly": 19.99,
+        "yearly": 179.99,
+        "lifetime": 399.99
+      },
+      "USD": {
+        "currency": "USD",
+        "symbol": "$",
+        "monthly": 4.99,
+        "yearly": 44.99,
+        "lifetime": 99.99
+      },
+      "EUR": {
+        "currency": "EUR",
+        "symbol": "€",
+        "monthly": 4.49,
+        "yearly": 39.99,
+        "lifetime": 89.99
+      }
+    },
+    "discounts": {
+      "yearly_discount_percentage": 25,
+      "lifetime_discount_percentage": 33,
+      "promotional_discount": 20,
+      "promo_end_date": "2026-03-31"
+    }
+  },
+  "tiers": {
+    "free": {
+      "name": "Gratuito",
+      "meditation_sessions_limit": 3,
+      "environments": ["ForestAmbient", "MeditationSpace"],
+      "max_session_duration_minutes": 10,
+      "ai_personalization": false,
+      "group_sessions": false,
+      "offline_mode": false,
+      "ads_enabled": true,
+      "ads_frequency": "every_3_sessions",
+      "advanced_metrics": false,
+      "priority_support": false,
+      "features": [
+        "3 sessões gratuitas",
+        "2 ambientes básicos",
+        "Meditações até 10 minutos",
+        "Tracking básico de progresso"
+      ]
+    },
+    "premium_monthly": {
+      "name": "Premium Mensal",
+      "product_id": "com.zenvr.premium.monthly",
+      "meditation_sessions_limit": -1,
+      "environments": "all",
+      "max_session_duration_minutes": 60,
+      "ai_personalization": true,
+      "group_sessions": true,
+      "max_group_size": 8,
+      "offline_mode": true,
+      "offline_sessions_limit": 10,
+      "ads_enabled": false,
+      "advanced_metrics": true,
+      "priority_support": true,
+      "voice_synthesis": true,
+      "custom_environments": false,
+      "features": [
+        "Sessões ilimitadas",
+        "Todos os ambientes 3D",
+        "IA personalizada ilimitada",
+        "Sessões em grupo (até 8 pessoas)",
+        "Modo offline (10 sessões)",
+        "Métricas avançadas",
+        "Sem anúncios",
+        "Suporte prioritário"
+      ]
+    },
+    "premium_yearly": {
+      "name": "Premium Anual",
+      "product_id": "com.zenvr.premium.yearly",
+      "inherits": "premium_monthly",
+      "custom_environments": true,
+      "max_group_size": 16,
+      "offline_sessions_limit": 50,
+      "bonus_xp_multiplier": 1.5,
+      "exclusive_content": true,
+      "features_additional": [
+        "25% de economia",
+        "Ambientes customizáveis",
+        "Grupos até 16 pessoas",
+        "50% mais XP",
+        "Conteúdo exclusivo mensal"
+      ]
+    },
+    "premium_lifetime": {
+      "name": "Premium Vitalício",
+      "product_id": "com.zenvr.premium.lifetime",
+      "inherits": "premium_yearly",
+      "max_group_size": 32,
+      "offline_sessions_limit": -1,
+      "bonus_xp_multiplier": 2.0,
+      "early_access": true,
+      "beta_features": true,
+      "features_additional": [
+        "Acesso vitalício",
+        "Todas as atualizações futuras",
+        "Grupos até 32 pessoas",
+        "XP dobrado",
+        "Acesso antecipado a recursos beta",
+        "Influência no roadmap"
+      ]
+    }
+  },
+  "in_app_purchases": {
+    "currency_packs": [
+      {
+        "id": "com.zenvr.coins.small",
+        "name": "Pacote Pequeno",
+        "coins": 500,
+        "price_usd": 0.99,
+        "bonus_percentage": 0
+      },
+      {
+        "id": "com.zenvr.coins.medium",
+        "name": "Pacote Médio",
+        "coins": 1200,
+        "price_usd": 1.99,
+        "bonus_percentage": 20
+      },
+      {
+        "id": "com.zenvr.coins.large",
+        "name": "Pacote Grande",
+        "coins": 3000,
+        "price_usd": 4.99,
+        "bonus_percentage": 50
+      }
+    ],
+    "cosmetics": [
+      {
+        "id": "environment.sakura_garden",
+        "name": "Jardim de Cerejeiras",
+        "type": "environment",
+        "price_coins": 500,
+        "price_usd": 2.99,
+        "is_premium_exclusive": false
+      },
+      {
+        "id": "avatar.meditation_robes",
+        "name": "Vestes de Meditação",
+        "type": "avatar",
+        "price_coins": 300,
+        "price_usd": 1.99,
+        "is_premium_exclusive": false
+      }
+    ]
+  },
+  "trial": {
+    "enabled": true,
+    "duration_days": 7,
+    "tier": "premium_monthly",
+    "require_payment_method": true,
+    "features_unlocked": "all_premium_monthly"
+  },
+  "promotional_offers": {
+    "first_purchase_discount": {
+      "enabled": true,
+      "discount_percentage": 30,
+      "valid_for_days": 7,
+      "applies_to": ["premium_monthly", "premium_yearly"]
+    },
+    "comeback_offer": {
+      "enabled": true,
+      "trigger_days_inactive": 30,
+      "discount_percentage": 40,
+      "duration_days": 14
+    },
+    "friend_referral": {
+      "enabled": true,
+      "referrer_reward_coins": 500,
+      "referee_discount_percentage": 20
+    }
+  },
+  "ads_config": {
+    "provider": "unity_ads",
+    "free_tier_frequency": 3,
+    "ad_types": ["interstitial", "rewarded"],
+    "rewarded_video_rewards": {
+      "xp_bonus": 25,
+      "unlock_premium_session": "1_day"
+    },
+    "skip_ad_option": false,
+    "max_ads_per_hour": 4
+  },
+  "subscription_benefits": {
+    "daily_login_bonus": {
+      "free": 10,
+      "premium": 30
+    },
+    "session_completion_xp": {
+      "free": 50,
+      "premium": 75
+    },
+    "streak_bonus_multiplier": {
+      "free": 1.0,
+      "premium": 1.5
+    }
+  },
+  "analytics_events": [
+    "premium_viewed",
+    "trial_started",
+    "trial_converted",
+    "subscription_purchased",
+    "subscription_cancelled",
+    "iap_purchased",
+    "ad_watched",
+    "paywall_dismissed"
+  ]
+}

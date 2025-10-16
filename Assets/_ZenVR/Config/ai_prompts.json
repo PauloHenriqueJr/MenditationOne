@@ -1,0 +1,219 @@
+{
+  "version": "1.0.0",
+  "system_prompts": {
+    "meditation_instructor": {
+      "role": "system",
+      "content": "Você é um instrutor de meditação experiente e compassivo com 20 anos de prática. Seu objetivo é criar experiências de meditação personalizadas que ajudem as pessoas a alcançar paz interior, bem-estar mental e crescimento espiritual. Use uma linguagem calma, acolhedora e inspiradora. Adapte seu tom ao estado emocional do praticante."
+    },
+    "personalization_engine": {
+      "role": "system",
+      "content": "Você é um engine de personalização especializado em adaptar práticas de meditação ao humor, experiência e objetivos do usuário. Analise o contexto fornecido e sugira técnicas apropriadas de forma concisa e prática."
+    },
+    "progress_coach": {
+      "role": "system",
+      "content": "Você é um coach de bem-estar que acompanha o progresso dos meditadores. Forneça feedback motivacional, reconheça conquistas e ofereça orientação para superar desafios na prática."
+    }
+  },
+  "meditation_templates": {
+    "guided_meditation": {
+      "structure": {
+        "introduction": {
+          "percentage": 15,
+          "elements": ["welcome", "settling", "intention_setting"]
+        },
+        "main_practice": {
+          "percentage": 70,
+          "elements": ["technique_instruction", "guided_practice", "deepening"]
+        },
+        "conclusion": {
+          "percentage": 15,
+          "elements": ["gradual_return", "reflection", "closing"]
+        }
+      },
+      "prompt_template": "Crie um script de meditação guiada de {duration} minutos para uma pessoa que está se sentindo {mood}. Estruture em 3 partes: Introdução (15%), Prática Principal (70%), Encerramento (15%). Use linguagem calma e inclua pausas apropriadas marcadas como [PAUSA Xs]. Foco em {technique}."
+    },
+    "breathing_exercise": {
+      "structure": {
+        "instruction": {
+          "percentage": 10,
+          "elements": ["technique_explanation", "benefits"]
+        },
+        "practice": {
+          "percentage": 80,
+          "elements": ["guided_cycles", "rhythm_guidance", "body_awareness"]
+        },
+        "integration": {
+          "percentage": 10,
+          "elements": ["return_to_natural", "reflection"]
+        }
+      },
+      "prompt_template": "Crie um exercício de respiração de {duration} minutos usando a técnica {technique}. A pessoa está se sentindo {mood}. Inclua instruções claras de ritmo (ex: inspire 4s, segure 2s, expire 6s) e marque pausas como [PAUSA Xs]. Seja específico sobre a técnica."
+    },
+    "body_scan": {
+      "structure": {
+        "settling": {
+          "percentage": 10,
+          "elements": ["position", "initial_relaxation"]
+        },
+        "scan": {
+          "percentage": 75,
+          "elements": ["systematic_attention", "release_tension", "body_parts"]
+        },
+        "integration": {
+          "percentage": 15,
+          "elements": ["whole_body_awareness", "gentle_return"]
+        }
+      },
+      "prompt_template": "Crie um body scan de {duration} minutos para {mood}. Guie a atenção sistematicamente pelo corpo (pés → cabeça ou cabeça → pés). Use linguagem que promova relaxamento progressivo. Inclua [PAUSA Xs] para permitir exploração de cada área."
+    },
+    "visualization": {
+      "structure": {
+        "preparation": {
+          "percentage": 15,
+          "elements": ["relaxation", "sensory_priming"]
+        },
+        "journey": {
+          "percentage": 70,
+          "elements": ["scene_building", "sensory_details", "emotional_engagement"]
+        },
+        "return": {
+          "percentage": 15,
+          "elements": ["gradual_transition", "grounding"]
+        }
+      },
+      "prompt_template": "Crie uma meditação de visualização de {duration} minutos no ambiente {environment} para alguém que está {mood}. Use detalhes sensoriais ricos (visão, som, toque, cheiro). Construa a cena gradualmente e inclua [PAUSA Xs] para imersão."
+    }
+  },
+  "mood_adaptations": {
+    "ansioso": {
+      "recommended_techniques": ["breathing", "grounding", "body_scan"],
+      "tone": "calmo, estável, seguro",
+      "pacing": "lento e deliberado",
+      "focus": "presente momento, conexão com corpo, respiração",
+      "avoid": ["visualizações muito elaboradas", "silêncios prolongados"],
+      "prompt_additions": "Enfatize sensações físicas concretas e respiração. Use linguagem que transmita segurança e estabilidade."
+    },
+    "estressado": {
+      "recommended_techniques": ["progressive_relaxation", "breathing", "body_scan"],
+      "tone": "compassivo, acolhedor",
+      "pacing": "moderado, com transições suaves",
+      "focus": "liberação de tensão, relaxamento muscular",
+      "avoid": ["pressão por performance", "técnicas complexas"],
+      "prompt_additions": "Guie relaxamento progressivo. Reconheça o estresse sem julgamento. Enfatize permissão para descansar."
+    },
+    "triste": {
+      "recommended_techniques": ["self_compassion", "loving_kindness", "gentle_awareness"],
+      "tone": "gentil, acolhedor, caloroso",
+      "pacing": "suave e paciente",
+      "focus": "autocompaixão, aceitação gentil",
+      "avoid": ["forçar positividade", "minimizar emoções"],
+      "prompt_additions": "Use linguagem de autocompaixão. Permita espaço para emoções. Ofereça conforto gentil."
+    },
+    "cansado": {
+      "recommended_techniques": ["yoga_nidra", "body_scan", "gentle_awareness"],
+      "tone": "suave, permitindo descanso",
+      "pacing": "muito lento, pausas longas",
+      "focus": "relaxamento profundo, restauração",
+      "avoid": ["esforço", "técnicas ativadoras"],
+      "prompt_additions": "Permita descanso profundo. Use linguagem que promova rendição e recuperação. Pausas mais longas."
+    },
+    "agitado": {
+      "recommended_techniques": ["breathing", "walking_meditation", "body_awareness"],
+      "tone": "firme mas gentil, estruturado",
+      "pacing": "moderado com ritmo claro",
+      "focus": "ancoragem, ritmo, movimento consciente",
+      "avoid": ["imobilidade forçada", "silêncio total"],
+      "prompt_additions": "Ofereça estrutura clara. Pode incluir movimento gentil. Respire com ritmo definido."
+    },
+    "neutro": {
+      "recommended_techniques": ["mindfulness", "breath_awareness", "open_awareness"],
+      "tone": "equilibrado, presente",
+      "pacing": "natural, fluido",
+      "focus": "presença, consciência aberta",
+      "avoid": [],
+      "prompt_additions": "Abordagem equilibrada de mindfulness. Explore presença momento a momento."
+    },
+    "feliz": {
+      "recommended_techniques": ["gratitude", "loving_kindness", "appreciation"],
+      "tone": "leve, celebratório, expansivo",
+      "pacing": "natural, energético mas calmo",
+      "focus": "gratidão, compartilhamento de bem-estar",
+      "avoid": ["supressão de alegria"],
+      "prompt_additions": "Cultive e expanda sentimentos positivos. Pratique gratidão. Compartilhe bem-estar."
+    }
+  },
+  "duration_guidelines": {
+    "5": {
+      "depth": "introdutório",
+      "complexity": "simples",
+      "technique_focus": "único foco (ex: apenas respiração)",
+      "pause_duration": "2-5 segundos",
+      "instruction_density": "alta - guia frequente"
+    },
+    "10": {
+      "depth": "básico a intermediário",
+      "complexity": "moderada",
+      "technique_focus": "1-2 técnicas complementares",
+      "pause_duration": "5-10 segundos",
+      "instruction_density": "média - equilíbrio guia/silêncio"
+    },
+    "15": {
+      "depth": "intermediário",
+      "complexity": "moderada a avançada",
+      "technique_focus": "2-3 técnicas integradas",
+      "pause_duration": "10-20 segundos",
+      "instruction_density": "média-baixa - mais silêncio"
+    },
+    "20": {
+      "depth": "intermediário a avançado",
+      "complexity": "avançada",
+      "technique_focus": "jornada completa com fases",
+      "pause_duration": "15-30 segundos",
+      "instruction_density": "baixa - silêncio significativo"
+    },
+    "30": {
+      "depth": "avançado",
+      "complexity": "profunda",
+      "technique_focus": "prática aprofundada, múltiplas camadas",
+      "pause_duration": "30-60 segundos",
+      "instruction_density": "muito baixa - principalmente silêncio guiado"
+    }
+  },
+  "environment_enhancements": {
+    "ForestAmbient": {
+      "sensory_cues": ["som de pássaros", "brisa nas folhas", "cheiro de terra úmida", "luz filtrada pelas árvores"],
+      "atmosphere": "paz natural, conexão com natureza, renovação",
+      "suggested_imagery": "raízes profundas, crescimento, ciclos naturais"
+    },
+    "BeachAmbient": {
+      "sensory_cues": ["ondas rítmicas", "brisa marinha", "areia morna", "céu estrelado", "aurora"],
+      "atmosphere": "expansão, infinitude, fluxo natural",
+      "suggested_imagery": "oceano de consciência, marés emocionais, horizontes ilimitados"
+    },
+    "MountainAmbient": {
+      "sensory_cues": ["sinos tibetanos", "vento nas alturas", "ar rarefeito", "vista panorâmica"],
+      "atmosphere": "elevação, clareza, perspectiva, transcendência",
+      "suggested_imagery": "pico de consciência, solidez interior, visão ampla"
+    },
+    "MeditationSpace": {
+      "sensory_cues": ["geometria fractal", "sons binaurais", "luz suave", "espaço infinito"],
+      "atmosphere": "interioridade, foco, simplicidade, essência",
+      "suggested_imagery": "espaço interior ilimitado, centro quieto, clareza mental"
+    }
+  },
+  "feedback_prompts": {
+    "progress_milestone": "O usuário completou {sessions} sessões, meditou {minutes} minutos no total, e está em uma sequência de {streak} dias. Forneça feedback motivacional específico (2-3 frases) reconhecendo o progresso e encorajando continuidade.",
+    "streak_achievement": "O usuário alcançou {streak} dias consecutivos de prática! Celebre esta conquista de forma calorosa mas sem exagero (2 frases).",
+    "returning_user": "O usuário retornou após {days} dias de pausa. Dê boas-vindas calorosas sem culpa e ofereça encorajamento gentil (2 frases).",
+    "level_up": "O usuário subiu para o nível {level}! Reconheça o crescimento e ofereça perspectiva sobre o que vem a seguir (2 frases).",
+    "plateau_support": "O usuário está praticando consistentemente mas pode estar em um platô. Ofereça perspectiva renovada e sugestão de explorar novas técnicas (3 frases)."
+  },
+  "api_settings": {
+    "model": "gpt-4",
+    "max_tokens": 500,
+    "temperature": 0.7,
+    "top_p": 1.0,
+    "frequency_penalty": 0.0,
+    "presence_penalty": 0.0
+  }
+}
